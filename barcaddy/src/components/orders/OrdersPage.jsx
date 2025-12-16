@@ -7,6 +7,7 @@ export const OrdersPage = ({ currentUser }) => {
 
   const [editingOrderId, setEditingOrderId] = useState(null);
   const [editNotes, setEditNotes] = useState("");
+  const [editQuantity, setEditQuantity] = useState(1);
 
   useEffect(() => {
     fetch("http://localhost:8088/orders")
@@ -35,7 +36,6 @@ export const OrdersPage = ({ currentUser }) => {
     );
 
     if (!orderUser) return "Unknown user";
-
     return `${orderUser.first_name} ${orderUser.last_name}`;
   };
 
@@ -47,25 +47,41 @@ export const OrdersPage = ({ currentUser }) => {
   };
 
   const beginEditOrder = (order) => {
-    setEditingOrderId(order.id || order.order_id);
+    const id = order.id || order.order_id;
+    setEditingOrderId(id);
+
     setEditNotes(order.notes || "");
+
+    const qty = order.items?.[0]?.quantity ?? 1;
+    setEditQuantity(qty);
   };
 
   const cancelEditOrder = () => {
     setEditingOrderId(null);
     setEditNotes("");
+    setEditQuantity(1);
   };
 
   const saveEditedOrder = async (order) => {
     const id = order.id || order.order_id;
 
+    const updatedItems = order.items.map((lineItem, index) =>
+      index === 0
+        ? { ...lineItem, quantity: editQuantity }
+        : lineItem
+    );
+
+    const updatedOrderPayload = {
+      ...order,
+      notes: editNotes,
+      items: updatedItems,
+      updated_at: new Date().toISOString()
+    };
+
     const response = await fetch(`http://localhost:8088/orders/${id}`, {
-      method: "PATCH",
+      method: "PUT",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        notes: editNotes,
-        updated_at: new Date().toISOString()
-      })
+      body: JSON.stringify(updatedOrderPayload)
     });
 
     if (!response.ok) {
@@ -101,7 +117,8 @@ export const OrdersPage = ({ currentUser }) => {
 
     setOrders((previous) =>
       previous.filter(
-        (existingOrder) => (existingOrder.id || existingOrder.order_id) !== id
+        (existingOrder) =>
+          (existingOrder.id || existingOrder.order_id) !== id
       )
     );
   };
@@ -119,6 +136,7 @@ export const OrdersPage = ({ currentUser }) => {
       {visibleOrders.map((order) => {
         const id = order.id || order.order_id;
         const isEditing = editingOrderId === id;
+        const lineItem = order.items?.[0];
 
         return (
           <div className="order-card" key={id}>
@@ -128,32 +146,45 @@ export const OrdersPage = ({ currentUser }) => {
             </div>
 
             <div className="order-items">
-              {order.items?.map((lineItem, index) => (
-                <div key={index}>
+              {lineItem ? (
+                <div>
                   <strong>{findItemName(lineItem.item_id)}</strong> —{" "}
                   {lineItem.quantity} × ${lineItem.price_at_purchase}
-                  {lineItem.item_notes ? (
-                    <div className="item-notes">
-                      Item Notes: {lineItem.item_notes}
-                    </div>
-                  ) : null}
                 </div>
-              ))}
+              ) : (
+                <div>No item found.</div>
+              )}
             </div>
 
             {isEditing ? (
               <div className="order-edit">
                 <label>
+                  Quantity:
+                  <input
+                    type="number"
+                    min="1"
+                    value={editQuantity}
+                    onChange={(e) =>
+                      setEditQuantity(Number(e.target.value))
+                    }
+                  />
+                </label>
+
+                <label>
                   Notes:
                   <textarea
                     value={editNotes}
-                    onChange={(event) => setEditNotes(event.target.value)}
+                    onChange={(e) => setEditNotes(e.target.value)}
                   />
                 </label>
 
                 <div className="order-buttons">
-                  <button onClick={() => saveEditedOrder(order)}>Save</button>
-                  <button onClick={cancelEditOrder}>Cancel</button>
+                  <button onClick={() => saveEditedOrder(order)}>
+                    Save
+                  </button>
+                  <button onClick={cancelEditOrder}>
+                    Cancel
+                  </button>
                 </div>
               </div>
             ) : (
@@ -162,12 +193,16 @@ export const OrdersPage = ({ currentUser }) => {
                   <strong>Notes:</strong> {order.notes || "None"}
                 </p>
 
-                {canEditOrDeleteOrder(order) ? (
+                {canEditOrDeleteOrder(order) && (
                   <div className="order-buttons">
-                    <button onClick={() => beginEditOrder(order)}>Edit</button>
-                    <button onClick={() => deleteOrder(order)}>Delete</button>
+                    <button onClick={() => beginEditOrder(order)}>
+                      Edit
+                    </button>
+                    <button onClick={() => deleteOrder(order)}>
+                      Delete
+                    </button>
                   </div>
-                ) : null}
+                )}
               </div>
             )}
           </div>

@@ -1,0 +1,295 @@
+/* Basic reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: #f3f4f6;
+  color: #111827;
+}
+
+/* Utility */
+.btn {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  border: none;
+  background-color: #14532d;
+  color: white;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+}
+
+.btn:hover {
+  background-color: #166534;
+}
+
+/* NAVBAR */
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #111827;
+  color: white;
+  padding: 0.75rem 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.logo {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.nav-links a {
+  color: #e5e7eb;
+  text-decoration: none;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+}
+
+.nav-links a.active {
+  background-color: #14532d;
+  color: white;
+}
+
+.logout-btn {
+  border: 1px solid #f97316;
+  background: transparent;
+  color: #f97316;
+  padding: 0.25rem 0.75rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.logout-btn:hover {
+  background-color: #f97316;
+  color: #111827;
+}
+
+/* WELCOME / AUTH LAYOUT */
+
+.welcome-container,
+.login-container,
+.register-container,
+.place-order-container,
+.orders-container,
+.profile-container,
+.catalog-container,
+.item-detail-container {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.welcome-container {
+  text-align: center;
+}
+
+.welcome-container h1 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.welcome-container p {
+  margin-bottom: 1rem;
+}
+
+/* Forms */
+
+.login-container h2,
+.register-container h2,
+.profile-container h2,
+.place-order-container h2,
+.orders-container h2,
+.catalog-container h2 {
+  margin-bottom: 1rem;
+}
+
+.login-container form,
+.register-container form,
+.profile-container form,
+.place-order-container form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+input,
+textarea,
+select {
+  padding: 0.5rem;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+  font-size: 1rem;
+}
+
+textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+/* CATALOG */
+
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.catalog-card {
+  padding: 0.75rem;
+  background-color: #f9fafb;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.catalog-card h3 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.catalog-card p {
+  font-size: 0.9rem;
+  color: #4b5563;
+}
+
+/* ITEM DETAIL */
+
+.item-detail-container h2 {
+  margin-bottom: 0.5rem;
+}
+
+.item-detail-container .price {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.item-detail-container .category {
+  color: #6b7280;
+  margin-bottom: 0.75rem;
+}
+
+/* PLACE ORDER */
+
+.items-section h3,
+.notes-section h3 {
+  margin-bottom: 0.5rem;
+}
+
+.items-section {
+  margin-bottom: 1rem;
+}
+
+.order-item-row {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.order-item-extra {
+  margin-left: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-top: 0.25rem;
+}
+
+.notes-section textarea {
+  width: 100%;
+}
+
+/* ORDERS */
+
+.order-card {
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  padding: 0.75rem;
+  margin-bottom: 0.75rem;
+  background-color: #f9fafb;
+}
+
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.order-items {
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}
+
+.item-notes {
+  font-size: 0.8rem;
+  color: #6b7280;
+}
+
+.order-footer {
+  font-size: 0.9rem;
+}
+
+.order-buttons {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.catalog-image{
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 8px;
+  background: #f2f2f2;
+}
+
+.welcome-image {
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 16px;
+  margin-bottom: 1.25rem;
+}
+
+
+.order-buttons button {
+  padding: 0.25rem 0.75rem;
+  border-radius: 4px;
+  border: 1px solid #d1d5db;
+  background-color: white;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.order-buttons button:hover {
+  background-color: #e5e7eb;
+}
+
+/* PROFILE */
+
+.profile-container form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
